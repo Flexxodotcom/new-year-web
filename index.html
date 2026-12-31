@@ -11,23 +11,14 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="reading">
   <div id="bg" aria-hidden="true">
     <canvas id="film" width="1080" height="1920"></canvas>
     <video id="intro" src="https://soft-frangollo-0d6e42.netlify.app/assets/intro.mp4" muted playsinline preload="none"></video>
     <video id="loop" src="https://soft-frangollo-0d6e42.netlify.app/assets/loop.mp4" muted playsinline loop preload="none"></video>
   </div>
   <div class="scene-vignette" aria-hidden="true"></div>
-  <main id="stage" aria-label="A letter for you">
-    <button id="cover" aria-label="Open your letter">
-      <span class="cover-glow" aria-hidden="true"></span>
-      <span class="name">nusratti</span>
-      <span class="cover-rule" aria-hidden="true"></span>
-      <span class="cover-caption">a little something, from my heart</span>
-    </button>
-    <p id="hint">touch to open ♡</p>
-  </main>
-  <section id="reader" aria-label="Your letter" aria-hidden="true">
+  <section id="reader" class="show" aria-label="Your letter" aria-hidden="false">
     <div class="paper-wrap">
       <article id="sheet" tabindex="-1">
         <div class="paper-topline"><span>for you, always</span><span class="tiny-heart">♡</span></div>
