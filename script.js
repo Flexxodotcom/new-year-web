@@ -12,8 +12,7 @@ function videoFallback() {
   let cur = intro;
   loop.poster = 'https://soft-frangollo-0d6e42.netlify.app/assets/poster.jpg';
   const play = () => { if (cur.paused) cur.play().catch(() => {}); };
-  intro.onended = () => { cur = loop; play(); };
-  loop.addEventListener('playing', () => { intro.style.visibility = 'hidden'; }, { once: true });
+  intro.onended = () => { cur = loop; loop.style.visibility = 'visible'; intro.style.visibility = 'hidden'; play(); };
   intro.preload = loop.preload = 'auto';
   loop.style.zIndex = 0; intro.style.zIndex = 1; play();
   ['touchend', 'click', 'visibilitychange'].forEach(n => document.addEventListener(n, play));
