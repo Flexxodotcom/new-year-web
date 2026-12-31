@@ -1,14 +1,12 @@
 const $ = id => document.getElementById(id);
-const intro = $('intro'), loop = $('loop'), stage = $('stage'), reader = $('reader'), sheet = $('sheet'), cover = $('cover');
+const intro = $('intro'), loop = $('loop'), reader = $('reader'), sheet = $('sheet');
 const pageContent = $('page-content');
 let seconds = 0;
-const enter = () => stage.classList.add('in');
 let usingVideo = false;
 function videoFallback() {
   if (usingVideo) return;
   usingVideo = true;
   document.documentElement.classList.add('video');
-  enter();
   let cur = intro;
   loop.poster = 'https://soft-frangollo-0d6e42.netlify.app/assets/poster.jpg';
   const play = () => { if (cur.paused) cur.play().catch(() => {}); };
@@ -64,16 +62,10 @@ async function canvasPlayer() {
       while (queue.length && queue[0].timestamp <= seconds * 30) { if (frame) frame.close(); frame = queue.shift(); }
       if (frame) { ctx.drawImage(frame, 0, 0, 1080, 1920); shown = frame.timestamp; frame.close(); }
     }
-    if (seconds > 3) enter();
     requestAnimationFrame(tick);
   });
 }
 videoFallback();
-(function sway() {
-  const p = seconds / 11 * 2 * Math.PI;
-  cover.style.translate = `0 ${Math.sin(p * 2) * 2}px`;
-  requestAnimationFrame(sway);
-})();
 const pages = [
   { title: true, paragraphs: [LETTER.paragraphs[0], LETTER.paragraphs[1]] },
   { title: false, paragraphs: [LETTER.paragraphs[2], LETTER.paragraphs[3], LETTER.paragraphs[4], LETTER.closing], closing: true }
@@ -111,19 +103,8 @@ renderPage();
 document.fonts?.ready?.then(fit);
 addEventListener('resize', fit);
 window.visualViewport?.addEventListener('resize', fit);
-cover.addEventListener('click', () => {
-  if (!stage.classList.contains('in')) return;
-  currentPage = 0; renderPage();
-  stage.classList.add('gone'); reader.classList.add('show'); reader.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('reading');
-  sheet.focus({ preventScroll: true });
-});
 $('next').addEventListener('click', () => {
   if (currentPage === 0) { currentPage = 1; renderPage(); }
   else { currentPage = 0; renderPage(); }
 });
 $('prev').addEventListener('click', () => { if (currentPage > 0) { currentPage = 0; renderPage(); } });
-$('replay').addEventListener('click', () => {
-  reader.classList.remove('show'); reader.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('reading'); stage.classList.remove('gone');
-});
